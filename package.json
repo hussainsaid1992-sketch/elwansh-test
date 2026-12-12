@@ -1,0 +1,8 @@
+{
+  "name": "elwansh-test",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "stellar-sdk": "10.4.1"
+  }
+}
