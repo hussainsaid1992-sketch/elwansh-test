@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>elwansh - دفعة تجريبية (Testnet)</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#faf6f3;color:#2b1a17;margin:0;padding:24px;text-align:center}
+.card{max-width:420px;margin:40px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:20px;color:#7a1f16}
+button{background:#7a1f16;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;width:100%}
+button:disabled{opacity:.5}
+#out{margin-top:16px;font-size:15px;word-break:break-all;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>استلم دفعة تجريبية (Testnet)</h1>
+<p>افتح الصفحة دي من Pi Browser. هتستلم 0.01 Test-Pi في محفظتك على Testnet.</p>
+<button id="btn">استلم 0.01 Test-Pi</button>
+<div id="out"></div>
+</div>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>
+(function(){
+  var out = document.getElementById('out'), btn = document.getElementById('btn');
+  function say(t){ out.textContent = t; }
+  try { Pi.init({ version:'2.0', sandbox:true }); } catch(e){ say('Pi SDK مش شغال. افتح من Pi Browser.'); }
+  btn.onclick = function(){
+    btn.disabled = true; say('بنسجل دخولك...');
+    Pi.authenticate(['username','payments'], function(p){ console.warn('incomplete', p); })
+    .then(function(auth){
+      say('بنبعتلك الدفعة...');
+      return fetch('/api/a2u/payout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accessToken: auth.accessToken }) });
+    })
+    .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
+    .then(function(x){
+      if (x.ok) { say('تم. الدفعة اتبعتت.\nالمستخدم: ' + x.j.username + '\ntxid: ' + x.j.txid); }
+      else { say('فشل: ' + JSON.stringify(x.j)); btn.disabled = false; }
+    })
+    .catch(function(e){ say('خطأ: ' + (e && e.message || e)); btn.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>
