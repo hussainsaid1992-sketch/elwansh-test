@@ -1,1 +1,1 @@
-PLACEHOLDER (elwansh-test) - to be replaced with the validation key shown in the Pi Developer Portal Domain page for the elwansh Testnet app.
+d1fc119e5f976aacf033bfdf80d1dfb77bd636
