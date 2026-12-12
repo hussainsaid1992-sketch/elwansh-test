@@ -137,6 +137,7 @@
     <h2>السلة</h2>
     <div id="cartList"></div>
     <div class="total"><span>الإجمالي</span><span id="cartTotal">0 π</span></div>
+    <button class="pay" id="payBtn2" style="width:100%;margin-top:6px">ادفع بـ Pi</button>
     <button class="close" id="closeSheet">كمّل التسوق</button>
   </div>
 </div>
@@ -268,7 +269,9 @@
     if (!window.Pi) { toast('افتح الصفحة من متصفح Pi عشان تدفع'); return; }
     if (paying) return;
     paying = true;
-    var btn = document.getElementById('payBtn'); btn.disabled = true; btn.textContent = 'جاري الدفع...';
+    var btn = document.getElementById('payBtn'); var btn2 = document.getElementById('payBtn2');
+    btn.disabled = true; btn.textContent = 'جاري الدفع...';
+    if (btn2){ btn2.disabled = true; btn2.textContent = 'جاري الدفع...'; }
 
     var amount = Math.round(total()*1e7)/1e7;
     var items = Object.keys(cart).map(function(k){ return {sku:k, qty:cart[k]}; });
@@ -276,7 +279,7 @@
 
     try { Pi.init({ version:'2.0', sandbox: SANDBOX }); } catch(e){ console.error('Pi.init failed', e); }
 
-    function reset(){ paying = false; btn.disabled = false; btn.textContent = 'ادفع بـ Pi'; }
+    function reset(){ paying = false; btn.disabled = false; btn.textContent = 'ادفع بـ Pi'; if (btn2){ btn2.disabled = false; btn2.textContent = 'ادفع بـ Pi'; } }
 
     Pi.authenticate(['username','payments'], function(incomplete){ console.warn('incomplete payment', incomplete); })
       .then(function(auth){
@@ -304,6 +307,8 @@
       .catch(function(err){ console.error('auth/createPayment failed', err); toast('مش قادر أبدأ الدفع: ' + (err && err.message ? err.message : 'خطأ')); reset(); });
   }
   document.getElementById('payBtn').onclick = pay;
+  var payBtn2 = document.getElementById('payBtn2');
+  if (payBtn2) payBtn2.onclick = pay;
 
   renderChips(); renderGrid(); paint();
 </script>
