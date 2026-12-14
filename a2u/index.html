@@ -33,7 +33,7 @@ button:disabled{opacity:.5}
   btn.onclick=function(){
     btn.disabled=true; say('بنسجل دخولك...');
     if (typeof window.Pi==='undefined'){ say('Pi SDK مش اتحمل. افتح من Pi Browser.'); btn.disabled=false; return; }
-    withTimeout(Pi.authenticate(['username','payments'], function(p){ console.warn('incomplete',p); }),25000,'تسجيل الدخول')
+    withTimeout(Pi.authenticate(['username','payments','wallet_address'], function(p){ console.warn('incomplete',p); }),25000,'تسجيل الدخول')
     .then(function(auth){
       say('اتسجل دخول: '+(auth&&auth.user&&auth.user.username)+'\nبنبعتلك الدفعة...');
       return withTimeout(fetch('/api/a2u/payout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:auth.accessToken})}),60000,'الدفع').then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); });

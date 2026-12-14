@@ -28,7 +28,7 @@ button:disabled{opacity:.5}
   try { Pi.init({ version:'2.0', sandbox:true }); } catch(e){ say('Pi SDK مش شغال. افتح من Pi Browser.'); }
   btn.onclick = function(){
     btn.disabled = true; say('بنسجل دخولك...');
-    Pi.authenticate(['username','payments'], function(p){ console.warn('incomplete', p); })
+    Pi.authenticate(['username','payments','wallet_address'], function(p){ console.warn('incomplete', p); })
     .then(function(auth){
       say('بنبعتلك الدفعة...');
       return fetch('/api/a2u/payout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accessToken: auth.accessToken }) });
